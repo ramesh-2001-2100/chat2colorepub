@@ -1,0 +1,10 @@
+{
+  "name": "Chat2ColorEPUB",
+  "short_name": "Chat2Color",
+  "description": "Turn shared ChatGPT conversations into colourful, offline-ready EPUBs.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f0e8",
+  "theme_color": "#f4f0e8",
+  "icons": []
+}
