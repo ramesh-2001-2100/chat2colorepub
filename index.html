@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#f4f0e8">
     <meta name="description" content="Turn shared ChatGPT conversations into colourful, offline-ready EPUBs." />
     <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <title>Chat2ColorEPUB</title>
   </head>
@@ -13,22 +14,31 @@
     <main class="shell">
       <header class="masthead"><a class="brand" href="./">Chat<span>2</span>ColorEPUB</a><span class="tag">A little book from a big conversation</span></header>
       <section class="hero" aria-labelledby="title">
-        <p class="eyebrow">SHARED CHAT → EPUB 3</p>
+        <p class="eyebrow">SAVED CHAT → EPUB 3</p>
         <h1 id="title">Keep the colour.<br><em>Take the conversation with you.</em></h1>
-        <p class="intro">Paste a public ChatGPT link. Get a beautifully laid out ebook with the original images, ready to read offline.</p>
-        <form id="inspect-form">
-          <label for="share-url">ChatGPT shared link</label>
-          <div class="url-row"><input id="share-url" name="url" type="url" inputmode="url" placeholder="https://chatgpt.com/share/…" autocomplete="url" required><button id="submit" type="submit">Check link <span aria-hidden="true">↗</span></button></div>
+        <p class="intro">Save the shared ChatGPT page to your device, then import it here. Chat2ColorEPUB processes the page and its bundled images locally.</p>
+        <ol class="steps">
+          <li>Open the public chat in Chrome or Edge.</li>
+          <li>Choose <strong>Save page as → Webpage, Single File (.mhtml)</strong>.</li>
+          <li>Pick that saved file below to make your EPUB.</li>
+        </ol>
+        <form id="import-form">
+          <label for="page-file">Saved ChatGPT page</label>
+          <div class="url-row import-row"><input id="page-file" name="page" type="file" accept=".mhtml,.mht,.html,.htm,application/x-mimearchive,text/html" required><button id="import-submit" type="submit">Import page <span aria-hidden="true">↗</span></button></div>
         </form>
         <div id="status" role="status" aria-live="polite" hidden></div>
       </section>
+      <section id="preview" class="preview-card" hidden>
+        <div class="preview-heading"><div><p class="eyebrow">READY TO READ</p><h2 id="preview-title"></h2><p id="preview-meta" class="preview-meta"></p></div><button id="export-epub" type="button" disabled>Download EPUB</button></div>
+        <div id="preview-body" class="preview-body"></div>
+      </section>
       <section class="promise" aria-label="What the ebook keeps">
         <article><span class="icon">Aa</span><h2>Made for reading</h2><p>Readable type, clear sections and calm spacing for e-ink screens.</p></article>
-        <article><span class="icon">◉</span><h2>The original images</h2><p>Conversation images belong inside the book, so they travel offline.</p></article>
+        <article><span class="icon">◉</span><h2>The original images</h2><p>Images bundled in the saved page travel inside the book for offline reading.</p></article>
         <article><span class="icon">◐</span><h2>Colour that adapts</h2><p>Keep the source palette for colour screens; let monochrome readers render it naturally.</p></article>
       </section>
-      <footer>Private by design · Your conversation stays in this browser</footer>
+      <footer>Processed locally · No account · No conversation upload</footer>
     </main>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=4"></script>
   </body>
 </html>
